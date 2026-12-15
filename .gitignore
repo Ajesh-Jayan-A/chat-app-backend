@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+downloaded_test_file
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
