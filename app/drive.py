@@ -1,16 +1,31 @@
+
+import os
+import io
+
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload, MediaIoBaseDownload
 from google.oauth2.credentials import Credentials
-import io
+from google.auth.transport.requests import Request
 
 SCOPES = ["https://www.googleapis.com/auth/drive"]
+
+TOKEN_FILE = os.getenv("GOOGLE_TOKEN_FILE", "token.json")
 
 
 def get_drive_service():
     credentials = Credentials.from_authorized_user_file(
-        "token.json",
+        TOKEN_FILE,
         SCOPES
     )
+
+    if credentials.expired and credentials.refresh_token:
+        credentials.refresh(Request())
+
+    if not credentials.valid:
+        raise RuntimeError(
+            "Google Drive credentials are invalid. "
+            "Check your token.json and refresh token."
+        )
 
     return build(
         "drive",
@@ -39,6 +54,7 @@ def upload_file(file_path: str, file_name: str, mime_type: str):
 
     return uploaded_file
 
+
 def download_file(file_id: str):
     drive_service = get_drive_service()
 
@@ -61,6 +77,7 @@ def download_file(file_id: str):
     file_data.seek(0)
 
     return file_data
+
 
 def delete_file(file_id: str):
     drive_service = get_drive_service()
