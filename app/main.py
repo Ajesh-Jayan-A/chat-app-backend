@@ -943,8 +943,8 @@ offset: int = Query(
     ).filter(
         Message.chat_id == chat_id
     ).order_by(
-        Message.created_at.desc()
-    ).offset(
+    Message.id.desc()
+).offset(
         offset
     ).limit(
         limit
