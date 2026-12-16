@@ -118,13 +118,12 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-        "chat-app-frontend-jet-phi.vercel.app"
+        "https://chat-app-frontend-jet-phi.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 
 @app.exception_handler(Exception)
